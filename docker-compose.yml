@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:15
+    container_name: pg_db
+    # DB y backend leen del MISMO archivo .env
+    env_file:
+      - ./backend/.env
+    # Si no necesitas conectar desde el host (DataGrip), puedes comentar esta línea:
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: fastify_backend
+    env_file:
+      - ./backend/.env
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:

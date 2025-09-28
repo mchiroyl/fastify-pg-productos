@@ -1,0 +1,9 @@
+node_modules/
+backend/.env
+*.log
+*.doc
+*.docx
+*.pdf
+.vscode/
+.DS_Store
+Thumbs.db
